@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.kotlin.plugin.serialization")
+    alias(libs.plugins.ksp)
 }
 
     android {
@@ -40,6 +42,15 @@ plugins {
       implementation(libs.androidx.ui)
       implementation(libs.androidx.compose.ui.tooling.preview)
       implementation(libs.androidx.navigation.compose)
+      implementation("io.ktor:ktor-client-android:2.1.3")
+      implementation("io.ktor:ktor-client-content-negotiation:2.1.3")
+      implementation("io.ktor:ktor-serialization-kotlinx-json:2.1.3")
+      implementation("androidx.compose.runtime:runtime-livedata:1.7.8")
+      implementation("androidx.compose.material:material-icons-core:1.7.8")
+      implementation(libs.androidx.room.runtime)
+      ksp(libs.androidx.room.compiler)
+      implementation("com.github.bumptech.glide:compose:1.0.0-alpha.1")
+
 
 
 
@@ -47,3 +58,4 @@ plugins {
       androidTestImplementation(libs.androidx.espresso.core)
       androidTestImplementation(libs.androidx.junit)
   }
+
